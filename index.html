@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="Style.css"> <title>Portfolio Website</title>
+</head>
+<body>
+    
+    <header>
+        <a href="#" class="logo">Kittiphong Muangkhod</a>
+        
+        <i class="fas fa-bars" id="menu-icon"></i> 
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">About me</a>
+            <a href="#">Projects</a>
+            <a href="#">Skills</a>
+            <a href="#">Recognition</a>
+            <a href="#">Resume</a>
+        </nav>
+    </header>
+    <script src="script.js"></script>
+    </header>
+    <section class="home">
+        <div class="home-img">
+            <img src="https://i.pinimg.com/736x/15/ea/ec/15eaecfa81433a95276592b8f64dfa41.jpg" alt="">
+        </div>
+            <section class="home">
+  <div class="home-content">
+    <h1>Hi, It's <span>Kittiphong Muangkhod</span></h1>
+    <h3 class="typing-text">I'm a <span></span></h3>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <a href="#" class="btn">Hire me</a>
+  </div>
+  <script>
+        // เลือกไอคอนเมนู
+        let menuIcon = document.querySelector('#menu-icon');
+        
+        // เลือกแถบเมนู (nav)
+        let navbar = document.querySelector('nav');
+
+        // เมื่อคลิกที่ไอคอนเมนู
+        menuIcon.onclick = () => {
+            // ให้สลับ (toggle) คลาส 'active' ที่ navbar
+            // ถ้ามีคลาส 'active' อยู่แล้ว -> ให้ลบออก (เมนูปิด)
+            // ถ้ายังไม่มีคลาส 'active' -> ให้เพิ่มเข้าไป (เมนูเปิด)
+            navbar.classList.toggle('active');
+        };
+    </script>
+
+</body> 
+</html>
+</body>
+</html>

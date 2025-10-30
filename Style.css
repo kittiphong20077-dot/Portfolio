@@ -1,0 +1,314 @@
+/* --- 1. SETUP & FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth; /* <-- ทำให้เลื่อนนุ่มนวล */
+}
+
+body {
+    width: 100%;
+    /* แก้จาก overflow: hidden; 
+      เป็น overflow-x: hidden; 
+      เพื่อให้ scroll แนวตั้งได้ (สำคัญมาก!)
+    */
+    overflow-x: hidden; 
+    
+    color: rgb(235, 235, 235);
+    background-image: url(https://i.pinimg.com/1200x/eb/a3/43/eba34334f0141ac5ef1ab5c3819b300d.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* --- 2. HEADER (Desktop) --- */
+header {
+    margin-top: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* ลด padding จาก 9% เหลือ 5% 
+      เพื่อกันเมนูตกบนจอ Desktop ที่เล็กลง
+    */
+    padding: 1rem 5%; 
+    background-color: transparent;
+    filter: drop-shadow(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 3rem;
+    color: rgb(247, 247, 247);  
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover { /* <-- แก้จาก .logohover */
+    transform: scale(1.1);
+}
+
+/* เมนู (Desktop) */
+nav a {
+    font-size: 1.8rem;
+    color: rgb(248, 99, 248);
+    /* ลด margin-left จาก 4rem เหลือ 3.5rem 
+      เพื่อกันเมนูตก
+    */
+    margin-left: 3.5rem; 
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent color rgb(248, 99, 248);
+}
+
+nav a:hover,
+nav a.active {
+    color: rgb(248, 99, 248);
+    border-bottom: 3px solid rgb(0, 0, 0);
+}
+
+/* ซ่อนไอคอน Hamburger บนจอ Desktop
+*/
+#menu-icon {
+    display: none;
+    font-size: 3.6rem;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+}
+
+/* --- 3. SECTIONS (ทั่วไป) --- */
+section {
+    min-height: 100vh;
+    padding: 5rem 5% 5rem; /* <-- ใช้ padding 5% ให้ตรงกับ header */
+}
+
+/* --- 4. HOME (Desktop) --- */
+.home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+    
+}
+
+.home .home-content h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+span {
+    color: rgb(248, 99, 248);
+}
+
+.home-content h3 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.home-content p {
+    font-size: 1.6rem;
+    color: rgb(255, 255, 255);
+}
+
+.home-img {
+    border-radius: 50%;
+}
+
+.home-img img {
+    position: relative;
+    width: 32vw; /* 32% ของความกว้างจอ */
+    min-width: 300px; /* กันรูปเล็กไป */
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgb(248, 99, 248);
+    cursor: pointer;
+    transition: 0.2s linear;
+}
+
+.home-img img:hover {
+    transform: scale(1.05); /* <-- แก้สไตล์ hover */
+    box-shadow: 0 0 35px rgb(255, 255, 255);
+}
+
+.social-icons {
+    margin-top: 2rem;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    border: 0.2rem solid rgb(255, 255, 255);
+    border-radius: 50%;
+    font-size: 2rem;
+    color: rgb(248, 99, 248);
+    margin: 0 1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    color: rgb(0, 0, 0);
+    background-color: rgb(254, 254, 254);
+    box-shadow: 0 0 15px rgb(248, 99, 248);
+    transform: scale(1.2);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    color: white;
+    letter-spacing: 0.3rem;
+    font-weight: 600;
+    border: 2px solid rgb(248, 248, 248);
+    transition: 0.3 ease;
+    cursor: pointer;
+    margin-top: 3rem;
+}
+
+.btn:hover { /* <-- แก้จาก .btn a:hover */
+    transform: scale(1.03);
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+    box-shadow: 0 0 25px rgb(248, 99, 248);
+}
+
+/* --- 5. TYPING ANIMATION (ของคุณ) --- */
+.typing-text {
+    font-size: 32px;
+    font-weight: 600;
+    min-width: 280px;
+}
+.typing-text span {
+    position: relative;
+}
+.typing-text span::before {
+    content: "software Developer";
+    color: rgb(248, 99, 248);
+    animation: words 20s infinite;
+}
+.typing-text span::after {
+    content: "";
+    
+    position: absolute;
+    width: calc(100% + 8px);
+    height: 100%;
+    
+    right: -8;
+    
+}
+@keyframes cursor {
+    to {
+        border-left: 3px solid;
+    }
+}
+@keyframes words {
+    0%, 20% { content: "Wed Developer"; }
+    21%, 40% { content: "Software Developer"; }
+    41%, 60% { content: "Web Designer"; }
+    61%, 80% { content: "ไก่ภูมิโคตรกระจอก"; }
+    81%, 100% { content: "Script Writer"; }
+}
+
+
+/* =================================================== */
+/* --- 6. MOBILE RESPONSIVE --- */
+/* ( breakpoint 995px คือจุดที่จะเปลี่ยนเป็น layout มือถือ) */
+/* =================================================== */
+
+@media (max-width: 995px) {
+
+    /* --- แสดงไอคอน Hamburger --- */
+    #menu-icon {
+        display: block; /* ทำให้ไอคอนแสดงผล */
+    }
+
+    /* --- จัดการตำแหน่งเมนู (nav) --- */
+    nav {
+        position: absolute; /* ทำให้ลอยทับ ไม่ดันเนื้อหา */
+        top: 100%; /* ให้อยู่ "ข้างล่าง" header */
+        right: 0;
+        width: 50%; /* กว้าง 50% ของจอ */
+        padding: 1rem 0;
+        background-color: rgb(248, 99, 248);
+        border-left: 3px solid rgb(248, 99, 248);
+        border-bottom: 3px solid rgb(248, 99, 248);
+        border-bottom-left-radius: 2rem;
+        
+        /* สำคัญมาก: ซ่อนเมนูไว้เป็นค่าเริ่มต้น 
+          (นี่คือที่แก้ปัญหารูปสุดท้ายของคุณ)
+        */
+        display: none; 
+    }
+
+    /* --- แสดงเมนู เมื่อมีคลาส .active (ตอนคลิก) --- */
+    nav.active {
+        display: block; 
+    }
+
+    /* --- สไตล์ลิงก์ในเมนูมือถือ --- */
+    nav a {
+        display: block; /* เรียงแนวตั้ง */
+        font-size: 2rem;
+        margin: 3rem; /* ระยะห่างในเมนู */
+        text-align: center;
+    }
+
+    nav a:hover,
+    nav a.active {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.5rem solid rgb(248, 99, 248);
+    }
+
+
+    /* --- แก้ไข Layout ส่วน Home --- */
+    .home {
+        flex-direction: column; /* เปลี่ยนเป็นแนวตั้ง */
+        margin: 5rem 4rem; /* ปรับ margin */
+        gap: 3rem; /* ลดช่องว่าง */
+    }
+
+    .home-content {
+        text-align: center; /* จัดเนื้อหาให้อยู่ตรงกลาง */
+        order: 2; /* สั่งให้เนื้อหาอยู่ลำดับ 2 (สลับกับรูป) */
+    }
+
+    .home-img {
+        order: 1; /* สั่งให้รูปอยู่ลำดับ 1 (ขึ้นก่อน) */
+    }
+
+    .home-content h1 {
+        font-size: 5rem; /* ลดขนาด H1 */
+    }
+
+    .home-content h3 {
+        font-size: 2.5rem; /* ลดขนาด H3 */
+    }
+
+    .home-img img {
+        width: 70vw; /* (70% ของความกว้างจอ) */
+        margin-top: 4rem;
+    }
+}
